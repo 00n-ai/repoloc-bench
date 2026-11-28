@@ -2,11 +2,15 @@
 
 Public research benchmark for structured repository knowledge trees, code localization, and evidence-grounded requirement tracing.
 
+### Start here: Coding-agent evaluation
+
+This benchmark tests how agents implement, repair, and complete code in a small Python repository. Sheraz Mahmood designed nine evaluation tasks and directed AI coding agents as they implemented the harness and pytest graders. Start with the [two-minute project overview](https://00n.ai/research/coding-kg-agent-benchmark/) or open the [benchmark package](data/derived/coding-kg-benchmark/) for prompts, test suites, and recorded results. The package records 585 attempts; three models ran four approaches and a fourth ran the baseline only.
+
 ## Contents
 - `data/derived/oss-method-repoloc-bench/` — current pilot dataset package
 - `data/derived/itrust-traceability-benchmark/` — iTrust requirement-to-code benchmark package
 - `data/derived/multi-agent-framework-benchmark/` — public multi-agent framework benchmark artifacts and freshness question pack
-- `data/derived/coding-kg-benchmark/` — coding knowledge graph agent benchmark (4 models × 4 conditions × 9 tasks × 5 runs)
+- `data/derived/coding-kg-benchmark/` — coding knowledge graph agent benchmark (585 recorded attempts across nine task designs; three models ran four approaches and GLM-5.2 ran the direct-prompting baseline only)
 - `research/benchmark-package-review-100.md` — benchmark review summary
 - `research/reproduction/benchmark_package_review_100/` — fuller reproduction bundle
 - `research/scripts/analyze_benchmark_package.py` — benchmark review analyzer

@@ -6,10 +6,11 @@
  *   3 models (qwen2.5:7b, mistral:7b, llama3.1:8b)
  *   × 4 conditions (B0, KG, KG-NL, MA+KG)
  *   × 9 tasks
- *   × 5 runs
- *   = 540 runs
+ *   × 5 attempts per evaluated model–condition–task combination
+ *   = 540 recorded attempts
  *
- *   + Frontier B0 (GLM-5.2) × 9 tasks × 5 runs = 45 runs (ceiling reference)
+ *   + GLM-5.2 B0 only × 9 tasks × 5 attempts = 45 recorded attempts
+ *   Total: 585 recorded attempts; GLM-5.2 is a baseline-only reference.
  *
  * Usage (run once per model):
  *   LLM_PROVIDER=ollama LLM_MODEL=qwen2.5:7b node src/run_full_experiment.mjs --runs 5
@@ -223,7 +224,7 @@ async function main() {
   console.log('╚══════════════════════════════════════════════════════════╝\n');
 
   // Per-condition summary
-  console.log('Condition     Pass@1 (avg)    Best    Avg tokens   Avg time   Total tests passed');
+  console.log('Condition     Mean fraction passed/attempt    Best    Avg tokens   Avg time   Total tests passed');
   console.log('─'.repeat(85));
   for (const condition of CONDITIONS) {
     const condResults = allResults.filter(r => r.condition === condition);
@@ -238,7 +239,7 @@ async function main() {
   }
 
   // Per-task breakdown
-  console.log('\nPer-task results (avg Pass@1 %):');
+  console.log('\nPer-task mean fraction of tests passed (%):');
   console.log('Task                       Type         ' + CONDITIONS.map(c => c.padEnd(10)).join(''));
   console.log('─'.repeat(85));
   for (const task of TASKS) {
